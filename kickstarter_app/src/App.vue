@@ -1,15 +1,17 @@
 <template>
-<button @click="counter++">+</button>
-<p>{{ counter }}</p>
-<button @click="counter--">-</button>
+  <header_app/>
+  <router-view/>
+  <footer_app/>
 </template>
 
 <script>
+import header_app from "./pages/components/header.vue"
+import footer_app from "./pages/components/footer.vue"
+
 export default {
-  data(){
-    return {
-        counter: 0
-      }
-    }
-  }
+  components: {
+    header_app,
+    footer_app
+  },
+}
 </script>
