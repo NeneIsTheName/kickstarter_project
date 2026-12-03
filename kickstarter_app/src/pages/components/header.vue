@@ -1,9 +1,10 @@
 <template>
     <header class="header">
         <div class="searchBar">
-            <p v-for="link in searchbar">
+            <router-link v-for="link in searchbar" :to="link.link" >
                 {{ link.name }}
-            </p>
+            </router-link>
+            <p @click="logout" class="logout-btn">Logout</p>
         </div>
     </header>
 </template>
@@ -13,10 +14,15 @@ export default {
     data(){
         return {
             searchbar: [
-                { name: "Login", link: "link" },
-                { name: "Registreren", link: "link" },
-                { name: "Logout", link: "link" },
+                { name: "Login", link: "/login" },
+                { name: "Registreren", link: "/register" },
             ]
+        }
+    },
+    methods: {
+        async logout() {
+            await this.$auth.logout();
+            this.$router.push('/login')
         }
     }
 }
