@@ -1,18 +1,43 @@
 import { createRouter, createWebHistory } from 'vue-router'
-
-import registerView from "@/pages/auth/register.vue"
-import emailConfirmedView from "@/pages/auth/email_confirmed.vue"
-import loginView from "@/pages/auth/login.vue"
-import dashboardView from "@/pages/user/dashboard.vue"
+import { userAuthStore } from '@/stores/auth'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
-    { path: '/register', component: registerView },
-    { path: '/email-confirmed', component: emailConfirmedView},
-    { path: '/login', component: loginView },
-    { path: '/dashboard', component: dashboardView },
+    {
+      path: '/register',
+      component: () => import('@/pages/auth/register.vue'),
+    },
+    {
+      path: '/email-confirmed',
+      component: () => import('@/pages/auth/email_confirmed.vue'),
+    },
+    {
+      path: '/login',
+      component: () => import('@/pages/auth/login.vue'),
+    },
+    {
+      path: '/dashboard',
+      component: () => import('@/pages/user/dashboard.vue'),
+      meta: { requiresAuth: true }
+    },
   ],
+})
+
+router.beforeEach(async (to, from, next) => {
+  const authStore = userAuthStore()
+
+  if(authStore.isLoggedIn === false && authStore.user === null){
+    await authStore.fetchUser()
+  }
+
+  const requiresAuth = to.matched.some(record => record.meta.requiresAuth)
+
+  if (requiresAuth && !authStore.isLoggedIn) {
+    next('/login')
+  } else {
+    next()
+  }
 })
 
 export default router
