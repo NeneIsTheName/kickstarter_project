@@ -16,6 +16,7 @@ export default {
             searchbar: [
                 { name: "Login", link: "/login" },
                 { name: "Registreren", link: "/register" },
+                { name: "Dashboard", link: "/dashboard" },
             ]
         }
     },
