@@ -1,0 +1,22 @@
+.activity-choose{
+    display: flex;
+    column-gap: 1rem;
+
+    &__button{
+        @include button_style($ColorButtonSecondary);
+
+        &--active{
+            @include button_style($ColorButtonPrimary);
+        }
+    }
+}
+
+.activities{
+    margin-top: 1rem;
+    display: grid;
+    gap: 1rem;
+
+    &__text{
+        @include text_normal;
+    }
+}

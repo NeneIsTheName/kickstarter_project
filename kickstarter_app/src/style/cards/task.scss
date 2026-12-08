@@ -1,0 +1,33 @@
+.card-task{
+    padding: 1rem;
+    line-height: 1.5rem;
+    border-radius: 1rem;
+
+    &__done{
+        background-color: $ColorDone;
+
+        .card-task__check{
+            @include text_check_taskcard($ColorDone);
+        }
+    }
+
+    &__todo{
+        background-color: $ColorTodo;
+
+        .card-task__check{
+            @include text_check_taskcard($ColorTodo);
+        }
+    }
+
+    &__title{
+        @include text_title_taskcard;
+    }
+
+    &__text{
+        @include text_normal;
+    }
+
+    &__update{
+        @include text_small;
+    }
+}

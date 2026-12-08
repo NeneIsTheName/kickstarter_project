@@ -1,7 +1,6 @@
 .footer{
-    background-color: #ffffff;
-    border-top: solid #a6a6a6 2px;
-    padding: 0.7rem 2rem;
-    margin-top: 1rem;
+    background-color: $SiteColorSecondary;
+    border-top: $SiteBorder;
+    padding: $SitePadding;
     text-align: center;
 }

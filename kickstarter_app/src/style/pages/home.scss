@@ -1,0 +1,22 @@
+.home-check{
+    display: grid;
+    gap: 0.3rem;
+    margin-bottom: 1rem;
+
+    &__text{
+        @include text_normal;
+    }
+
+    &__update{
+        @include text_normal;
+        padding: 1rem 1.2rem;
+        background-color: $ColorDone;
+        border-radius: 1rem;
+    }
+}
+
+.tasks{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}

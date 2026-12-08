@@ -1,0 +1,19 @@
+@mixin text_normal{
+    color: $ColorTekstPrimary;
+    font-size: 1rem;
+}
+
+@mixin text_small{
+    color: $ColorTekstSecondary;
+    font-size: 0.8rem;
+}
+
+@mixin text_title_taskcard{
+    color: $ColorTekstSecondary;
+    font-size: 1.15rem;
+}
+
+@mixin text_check_taskcard($ColorCheck){
+    color: darken($ColorCheck, 35%);
+    font-size: 0.8rem;
+}

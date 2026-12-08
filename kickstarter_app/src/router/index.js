@@ -17,8 +17,18 @@ const router = createRouter({
       component: () => import('@/pages/auth/login.vue'),
     },
     {
-      path: '/dashboard',
-      component: () => import('@/pages/user/dashboard.vue'),
+      path: '/home',
+      component: () => import('@/pages/user/home.vue'),
+      meta: { requiresAuth: true }
+    },
+    {
+      path: '/activity',
+      component: () => import('@/pages/user/activity.vue'),
+      meta: { requiresAuth: true }
+    },
+    {
+      path: '/settings',
+      component: () => import('@/pages/user/settings.vue'),
       meta: { requiresAuth: true }
     },
   ],
@@ -33,9 +43,10 @@ router.beforeEach(async (to, from, next) => {
 
   const requiresAuth = to.matched.some(record => record.meta.requiresAuth)
 
-  if (requiresAuth && !authStore.isLoggedIn) {
+  if(requiresAuth && !authStore.isLoggedIn){
     next('/login')
-  } else {
+  }
+  else{
     next()
   }
 })

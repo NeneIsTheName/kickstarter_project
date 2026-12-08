@@ -1,11 +1,29 @@
 .header{
-    background-color: #ffffff;
-    border-bottom: solid #a6a6a6 2px;
-    padding: 0.7rem 2rem;
-    margin-bottom: 1rem;
+    background-color: $SiteColorSecondary;
+    border-bottom: $SiteBorder;
+    padding: $SitePadding;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
 
-    .searchBar{
+    .logo{
+        display: block;
+
+        &__text{
+            @include text_normal;
+        }
+    }
+
+    .searchbar{
         display: flex;
         column-gap: 1rem;
+
+        &__link{
+            @include button_style($ColorButtonSecondary);
+        }
+
+        .router-link-active{
+            @include button_style($ColorButtonPrimary);
+        }
     }
 }

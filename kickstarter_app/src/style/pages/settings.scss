@@ -1,0 +1,28 @@
+.settings{
+    display: flex;
+    flex-direction: column;
+    row-gap: 1rem;
+}
+
+.connection{
+    margin-top: 1rem;
+    background-color: $SiteColorSecondary;
+    padding: 1rem 1.2rem;
+    border-radius: 1rem;
+
+    &__title{
+        @include text_normal;
+        margin-bottom: 0.7rem;
+    }
+
+    &__enable-box{
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr 1fr;
+        gap: 1rem;
+    }
+
+    &__enable{
+        @include button_style($ColorDone);
+        background-color: $ColorDone;
+    }
+}

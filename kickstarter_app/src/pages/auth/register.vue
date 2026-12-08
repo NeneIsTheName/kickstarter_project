@@ -1,4 +1,5 @@
 <template>
+<main class="main">
     <section class="login">
         <h1 class="title">Registreren</h1>
         <div class="form">
@@ -19,6 +20,7 @@
             </div>
         </div>
     </section>
+</main>
 </template>
 
 <script>

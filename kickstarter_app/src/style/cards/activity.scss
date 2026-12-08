@@ -1,0 +1,12 @@
+.card-activity{
+    background-color: $SiteColorSecondary;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    border-radius: 1rem;
+
+    &__text{
+        @include text_normal;
+    }
+}

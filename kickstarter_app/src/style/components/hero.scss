@@ -1,0 +1,7 @@
+.hero{
+    margin-bottom: 1rem;
+
+    &__title{
+        @include text_normal;
+    }
+}

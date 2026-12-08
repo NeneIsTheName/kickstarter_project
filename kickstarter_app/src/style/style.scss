@@ -2,7 +2,10 @@
     padding: 0;
     margin: 0;
     box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
 }
+
+@import "./variables";
 
 #app{
     min-height: 100dvh;
@@ -10,5 +13,20 @@
     grid-template-rows: auto 1fr auto;
 }
 
-@import "./components/header";
-@import "./components/footer";
+//Components
+@import "components/text";
+@import "components/button";
+@import "components/hero";
+@import "components/header";
+@import "components/main";
+@import "components/footer";
+
+//Pages
+@import "pages/home";
+@import "pages/activity";
+@import "pages/settings";
+
+//cards
+@import "cards/task";
+@import "cards/activity";
+@import "cards/settings";

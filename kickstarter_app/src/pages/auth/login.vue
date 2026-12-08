@@ -1,4 +1,5 @@
 <template>
+<main class="main">
     <section class="login">
         <h1 class="title">Login</h1>
         <div class="form">
@@ -15,6 +16,7 @@
             </div>
         </div>
     </section>
+</main>
 </template>
 
 <script>
@@ -38,7 +40,7 @@ export default {
             }
             else {
                 await this.$auth.fetchUser(); 
-                this.$router.push('/dashboard');
+                this.$router.push('/home');
             }
         }
     }

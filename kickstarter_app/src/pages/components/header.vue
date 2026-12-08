@@ -1,10 +1,19 @@
 <template>
     <header class="header">
-        <div class="searchBar">
-            <router-link v-for="link in searchbar" :to="link.link" >
+        <div class="logo">
+            <p class="logo__text">Noted.</p>
+            <p class="logo__text">A little closer to home.</p>
+        </div>
+        <div v-if="!$auth.isLoggedIn" class="searchbar">
+            <router-link v-for="link in searchbarLogin" :to="link.link" class="searchbar__link">
                 {{ link.name }}
             </router-link>
-            <p @click="logout" class="logout-btn">Logout</p>
+        </div>
+        <div v-else class="searchbar">
+            <router-link v-for="link in searchbarHome" :to="link.link" class="searchbar__link">
+                {{ link.name }}
+            </router-link>
+            <p @click="logout" class="searchbar__link">Logout</p>
         </div>
     </header>
 </template>
@@ -13,10 +22,14 @@
 export default {
     data(){
         return {
-            searchbar: [
+            searchbarLogin: [
                 { name: "Login", link: "/login" },
                 { name: "Registreren", link: "/register" },
-                { name: "Dashboard", link: "/dashboard" },
+            ],
+            searchbarHome: [
+                { name: "Home", link: "/home" },
+                { name: "Activity", link: "/activity"},
+                { name: "Settings", link: "/settings"}
             ]
         }
     },
