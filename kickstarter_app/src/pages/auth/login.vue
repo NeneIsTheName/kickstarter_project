@@ -1,18 +1,19 @@
 <template>
 <main class="main">
-    <section class="login">
-        <h1 class="title">Login</h1>
-        <div class="form">
-            <div class="form__input-box">
-                <label for="name">E-mail:</label>
-                <input class="form__input" type="text" v-model="login.email">
+    <section class="authentication">
+        <h1 class="authentication__title">Login</h1>
+        <div class="authentication__form">
+            <div class="authentication__input-box">
+                <label class="authentication__label" for="email">E-mail:</label>
+                <input class="authentication__input" type="email" id="email" v-model="login.email">
             </div>
-            <div class="form__input-box">
-                <label for="name">Password:</label>
-                <input class="form__input" type="password" v-model="login.password">
+            <div class="authentication__input-box">
+                <label class="authentication__label" for="password">Password:</label>
+                <input class="authentication__input" type="password" id="password" v-model="login.password">
             </div>
-            <div class="form__button-box">
-                <button @click="login_auth">Login</button>
+            <p v-if="flashMessage" :class="`authentication__${flashMessage.type}Message`">{{ flashMessage.message }}</p>
+            <div class="authentication__button-box">
+                <button class="authentication__button" @click="loginAuth">Inloggen</button>
             </div>
         </div>
     </section>
@@ -21,24 +22,26 @@
 
 <script>
 import { supabase } from '@/database/supabaseClient';
+import { flashMessageStore } from '@/stores/flash';
 
 export default {
     data(){
         return {
-            login: {email: "", password: ""}            
+            login: { email: "", password: "" },
+            flashMessage: flashMessageStore().consumeFlash(),
         }
     },
     methods: {
-        async login_auth(){
+        async loginAuth(){
             const { data, error } = await supabase.auth.signInWithPassword({
                 email: this.login.email,
                 password: this.login.password,
             });
 
             if(error){
-                alert("Inloggen mislukt: " + error.message);
+                this.flashMessage = { message: "Inloggen mislukt: " + error.message, type: "error" };
             }
-            else {
+            else{
                 await this.$auth.fetchUser(); 
                 this.$router.push('/home');
             }

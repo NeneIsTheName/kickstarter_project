@@ -1,22 +1,23 @@
 <template>
 <main class="main">
-    <section class="login">
-        <h1 class="title">Registreren</h1>
-        <div class="form">
-            <div class="form__input-box">
-                <label for="name">Username:</label>
-                <input class="form__input" type="text" v-model="register.name">
+    <section class="authentication">
+        <h1 class="authentication__title">Registreren</h1>
+        <div class="authentication__form">
+            <div class="authentication__input-box">
+                <label class="authentication__label" for="username">Username:</label>
+                <input class="authentication__input" type="text" id="username" v-model="register.name">
             </div>
-            <div class="form__input-box">
-                <label for="name">E-mail:</label>
-                <input class="form__input" type="text" v-model="register.email">
+            <div class="authentication__input-box">
+                <label class="authentication__label" for="email">E-mail:</label>
+                <input class="authentication__input" type="email" id="email" v-model="register.email">
             </div>
-            <div class="form__input-box">
-                <label for="name">Password:</label>
-                <input class="form__input" type="password" v-model="register.password">
+            <div class="authentication__input-box">
+                <label class="authentication__label" for="password">Password:</label>
+                <input class="authentication__input" type="password" id="password" v-model="register.password">
             </div>
-            <div class="form__button-box">
-                <button @click="register_auth">Registreren</button>
+            <p v-if="flashMessage" :class="`authentication__${flashMessage.type}Message`">{{ flashMessage.message }}</p>
+            <div class="authentication__button-box">
+                <button class="authentication__button" @click="registerAuth">Registreren</button>
             </div>
         </div>
     </section>
@@ -25,17 +26,19 @@
 
 <script>
 import { supabase } from '@/database/supabaseClient';
+import { flashMessageStore } from '@/stores/flash';
 
 export default {
     data(){
         return {
-            register: {name: "", email: "", password: ""}            
+            register: { name: "", email: "", password: "" },
+            flashMessage: null,
         }
     },
     methods: {
-        async register_auth() {
-            if (!this.register.name || !this.register.email || !this.register.password) {
-                alert("Vul alle velden in");
+        async registerAuth(){
+            if(!this.register.name || !this.register.email || !this.register.password){
+                this.flashMessage = { message: "Vul alle velden in.", type: "error" };
                 return;
             }
 
@@ -50,11 +53,13 @@ export default {
                 },
             });
 
-            if (error) {
+            if(error){
                 console.error("Fout bij registreren:", error.message);
-                alert(error.message);
-            } else {
-                alert("Registratie voltooid! Controleer je e-mail en klik op de link om te bevestigen.");
+                this.flashMessage = { message: error.message, type: "error" };
+            }
+            else{
+                const flashStore = flashMessageStore();
+                flashStore.setFlash('Registratie voltooid! Controleer je e-mail en klik op de link om te bevestigen.', 'success');
                 this.$router.push('/login');
             }
         }
