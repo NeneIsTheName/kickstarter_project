@@ -19,8 +19,6 @@
 </template>
 
 <script>
-import { userAuthStore } from '@/stores/auth';
-
 export default {
     data(){
         return {
@@ -37,7 +35,7 @@ export default {
     },
     methods: {
         async logout() {
-            await userAuthStore().logout();
+            await this.$auth.logout();
             this.$router.push('/login')
         }
     }

@@ -5,11 +5,9 @@
 </template>
 
 <script>
-import { userAuthStore } from '@/stores/auth';
-
 export default {
     async mounted() {
-        await userAuthStore().logout();
+        await this.$auth.logout();
     }
 }
 </script>
