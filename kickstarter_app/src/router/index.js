@@ -5,6 +5,10 @@ const router = createRouter({
   history: createWebHashHistory(import.meta.env.BASE_URL),
   routes: [
     {
+      path: '/',
+      redirect: '/login'
+    },
+    {
       path: '/register',
       component: () => import('@/pages/auth/register.vue'),
     },
